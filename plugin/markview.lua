@@ -41,8 +41,17 @@ require("markview").setup({
             },
         },
         list_items = {
-            indent_size = 0,
-            shift_width = 0,
+            enable = false,
+            wrap = true,
+            indent_size = function(buffer)
+                if type(buffer) ~= "number" then
+                    return vim.bo.shiftwidth or 4;
+                end
+
+                --- Use 'shiftwidth' value.
+                return vim.bo[buffer].shiftwidth or 4;
+            end,
+            shift_width = 4,
             marker_minus = {
                 text = "⚬",
                 hl = "MarkviewListItemMinus",
